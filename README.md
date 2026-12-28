@@ -13,6 +13,8 @@ Herramienta web de Mega24 para cargar viajes de reparto y copiar cada destino ju
 
 - Varios viajes en curso, con avance y opción de deshacer
 - Formato de copiado configurable
+- Extracción de dirección y localidad en listas con formato `código - CLIENTE CALLE - número - piso - depto - localidad`
+- Lo mismo en listas con etiquetas `Provincia: … Direccion: … Localidad: …`, con aviso si traen errores de Excel
 - Avisos de patente faltante, con formato no reconocido o cargada en 2 viajes, y de destinos repetidos
 - Historial con búsqueda por patente, cliente y fecha
 - Clientes frecuentes, con aviso de nombres parecidos
