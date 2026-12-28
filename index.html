@@ -1,122 +1,41 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clipboard Mega24</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <!-- Primera Sección -->
-        <div class="section">
-            <div class="input-container">
-                <h1>Viaje 1</h1>
-                <input type="text" id="userInput1" maxlength="8" placeholder="Patente">
-            </div>
-            <textarea id="inputArea1" placeholder="Pegar aquí los destinos del reparto" rows="5" cols="25"></textarea>
-            <button id="generateTable1">Enviar a tabla Clientes</button>
-            
-            <table id="myTable1">
-                <tr>
-                    <th>Cliente</th>
-                    <th>Copiar</th>
-                </tr>
-                <!-- Filas generadas dinámicamente por JavaScript -->
-            </table>
-        </div>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MegaClipboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header><div class="wrap"><img alt="Mega24, líderes en seguridad y asistencia" src="assets/mega24-logo.png"><h1>MegaClipboard</h1>
+<nav aria-label="Secciones"><a href="#viajes">Viajes</a><a href="#historial">Historial</a><a href="#clientes">Clientes</a></nav></div></header>
+<div id="nosave" role="alert" hidden><div class="wrap">No pudimos guardar en este navegador. Descargá un respaldo desde Historial antes de cerrar la página.</div></div>
 
-        <!-- Segunda Sección -->
-        <div class="section">
-            <div class="input-container">
-                <h1>Viaje 2</h1>
-                <input type="text" id="userInput2" maxlength="8" placeholder="Patente">
-            </div>
-            <textarea id="inputArea2" placeholder="Pegar aquí los destinos del reparto" rows="5" cols="25"></textarea>
-            <button id="generateTable2">Enviar a tabla Clientes</button>
-            
-            <table id="myTable2">
-                <tr>
-                    <th>Cliente</th>
-                    <th>Copiar</th>
-                </tr>
-                <!-- Filas generadas dinámicamente por JavaScript -->
-            </table>
-        </div>
+<main class="wrap">
+<section id="v-viajes">
+ <div class="bar"><h2>Viajes en curso</h2>
+  <label class="fmt"><span>Formato de copiado</span><select id="fmt"><option value="cp">Cliente Patente</option><option value="pc">Patente Cliente</option><option value="c-p">Cliente - Patente</option><option value="tab">Patente y cliente en celdas</option><option value="x">Personalizado</option></select></label>
+  <label class="fmtx" id="fmtxw" hidden><span>Usá {cliente} y {patente}</span><input id="fmtx" autocomplete="off"></label>
+  <button class="main" data-a="new">Agregar viaje</button></div>
+ <p class="mut" id="prev" style="margin:-8px 0 16px"></p>
+ <div id="board"></div>
+</section>
 
-        <!-- Tercera Sección -->
-        <div class="section">
-            <div class="input-container">
-                <h1>Viaje 3</h1>
-                <input type="text" id="userInput3" maxlength="8" placeholder="Patente">
-            </div>
-            <textarea id="inputArea3" placeholder="Pegar aquí los destinos del reparto" rows="5" cols="25"></textarea>
-            <button id="generateTable3">Enviar a tabla Clientes</button>
-            
-            <table id="myTable3">
-                <tr>
-                    <th>Cliente</th>
-                    <th>Copiar</th>
-                </tr>
-                <!-- Filas generadas dinámicamente por JavaScript -->
-            </table>
-        </div>
+<section id="v-historial" hidden>
+ <h2>Historial de viajes</h2>
+ <div class="filters"><label><span>Patente o cliente</span><input id="hq" type="search" autocomplete="off"></label><label><span>Desde</span><input id="hd" type="date"></label><label><span>Hasta</span><input id="hh" type="date"></label><button data-a="hclear">Limpiar</button></div>
+ <p class="mut" id="hn" style="margin-bottom:8px" aria-live="polite"></p>
+ <div class="panel" id="hist"></div>
+ <div class="back"><h3>Respaldo</h3><p class="mut" style="max-width:68ch">Tus viajes quedan guardados solo en este navegador. Si borrás los datos de navegación o cambiás de PC, los recuperás con un respaldo.</p>
+ <div class="row"><button data-a="save" id="bsave">Descargar respaldo</button><button data-a="pick">Restaurar respaldo</button><button class="txt" data-a="hwipe">Vaciar historial</button></div>
+ <input type="file" id="bfile" accept=".json,application/json" hidden aria-label="Archivo de respaldo"></div>
+</section>
 
-        <!-- Cuarta Sección -->
-        <div class="section">
-            <div class="input-container">
-                <h1>Viaje 4</h1>
-                <input type="text" id="userInput4" maxlength="8" placeholder="Patente">
-            </div>
-            <textarea id="inputArea4" placeholder="Pegar aquí los destinos del reparto" rows="5" cols="25"></textarea>
-            <button id="generateTable4">Enviar a tabla Clientes</button>
+<section id="v-clientes" hidden>
+ <h2>Clientes frecuentes</h2>
+ <p class="mut" style="margin-top:6px;max-width:70ch">Se suman solos cuando copiás un destino. Los usamos para completar nombres y avisarte si uno parece mal escrito.</p>
+ <div class="cols"><div class="stack2"><label><span>Buscar cliente</span><input id="cq" type="search" autocomplete="off"></label><p class="mut" id="cn" aria-live="polite"></p><div class="panel" id="clist"></div></div>
+ <div class="stack2"><label><span>Cargar una lista de clientes</span><textarea id="cadd" rows="7" placeholder="Pegá un cliente por línea"></textarea></label><button class="main" data-a="cadd">Agregar clientes</button></div></div>
+</section>
+</main>
+<datalist id="dl"></datalist>
+<div id="toast" role="status" hidden><span></span><button data-a="undo">Deshacer</button></div>
 
-            <table id="myTable4">
-                <tr>
-                    <th>Cliente</th>
-                    <th>Copiar</th>
-                </tr>
-                <!-- Filas generadas dinámicamente por JavaScript -->
-            </table>
-        </div>
-        <!-- Quinta Sección -->
-        <div class="section">
-            <div class="input-container">
-                <h1>Viaje 5</h1>
-                <input type="text" id="userInput5" maxlength="8" placeholder="Patente">
-            </div>
-            <textarea id="inputArea5" placeholder="Pegar aquí los destinos del reparto" rows="5" cols="25"></textarea>
-            <button id="generateTable5">Enviar a tabla Clientes</button>
-            
-            <table id="myTable5">
-                <tr>
-                    <th>Cliente</th>
-                    <th>Copiar</th>
-                </tr>
-                <!-- Filas generadas dinámicamente por JavaScript -->
-            </table>
-        </div>
-
-        <!-- Sexta Sección -->
-        <div class="section">
-            <div class="input-container">
-                <h1>Viaje 6</h1>
-                <input type="text" id="userInput6" maxlength="8" placeholder="Patente">
-            </div>
-            <textarea id="inputArea6" placeholder="Pegar aquí los destinos del reparto" rows="5" cols="25"></textarea>
-            <button id="generateTable6">Enviar a tabla Clientes</button>
-            
-            <table id="myTable6">
-                <tr>
-                    <th>Cliente</th>
-                    <th>Copiar</th>
-                </tr>
-                <!-- Filas generadas dinámicamente por JavaScript -->
-            </table>
-        </div>
-
-    </div>
-    
-    <script src="script.js"></script>
-</body>
-</html>
+<script src="script.js"></script></body></html>

@@ -1,0 +1,6 @@
+# Los respaldos tienen patentes y clientes: no se suben
+megaclipboard-respaldo-*.json
+*.xlsx
+*.csv
+.DS_Store
+Thumbs.db
